@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coopfinnetwork"
+version = "0.1.0"
+description = "Official Python SDK for the CoopFinNetwork API: checkout payments (MonCash, USDT, USDC), eSIM, airtime and wallet, with a sandbox for testing."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["coopfinnetwork", "payments", "moncash", "usdt", "usdc", "esim", "airtime", "sdk"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://coopfinnetwork.com/developers"
+
+[tool.setuptools]
+packages = ["coopfinnetwork"]
