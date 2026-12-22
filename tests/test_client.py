@@ -34,6 +34,16 @@ class UnitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             CoopFinNetwork("k", "s", environment="prod")
 
+    def test_card_payments_and_subscription_cancel(self):
+        c, calls = client(lambda u, n: reply(200, {"token": "T"} if u.endswith("/token") else {"status": "success"}))
+        c.card_payments.create(reference_id="r1", amount="25.00")
+        c.card_payments.get("r 1")
+        c.checkout.cancel_subscription("o1")
+        self.assertEqual(calls[1]["url"], "https://api.test/v1/sandbox/payment/card/create_payment")
+        self.assertEqual(calls[1]["body"]["reference_id"], "r1")
+        self.assertEqual(calls[2]["url"], "https://api.test/v1/sandbox/payment/card/get_payment?reference_id=r+1")
+        self.assertEqual(calls[3]["body"], {"order_id": "o1", "at_period_end": True})
+
     def test_authenticates_once_and_reuses_the_token(self):
         c, calls = client(lambda u, n: reply(200, {"token": "T1", "expires_in": 86400}) if u.endswith("/token") else reply(200, {"status": "success", "balance": 5}), environment="live")
         c.wallet.balance()

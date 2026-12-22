@@ -31,6 +31,19 @@ if cfn.checkout.get_session("order-1043")["paid"]:
     ...  # fulfil the order
 ```
 
+## Card payments
+
+Visa and Mastercard from your customers: they go straight to the card page. Live needs the Card payments service
+and a payout account; in the sandbox you simulate success or failure. Minimum 5 USD.
+
+```python
+p = cfn.card_payments.create(reference_id="order-1044", amount="25.00", description="Order #1044",
+                             success_url="https://shop.example.com/paid", error_url="https://shop.example.com/failed")
+# send the customer to p["payment_url"], then:
+s = cfn.card_payments.get("order-1044")  # s["paid"]
+cfn.checkout.cancel_subscription("plan-7")  # subscriptions: create with interval="month" and email
+```
+
 ## Sandbox and live
 
 Sandbox and live use separate keys. In `sandbox` nothing is charged: the checkout page shows a

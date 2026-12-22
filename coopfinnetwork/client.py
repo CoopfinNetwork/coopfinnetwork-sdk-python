@@ -64,6 +64,7 @@ class CoopFinNetwork:
         self._token = None
         self._token_expires = 0.0
         self.checkout = _Checkout(self)
+        self.card_payments = _CardPayments(self)
         self.esim = _Esim(self)
         self.airtime = _Airtime(self)
         self.wallet = _Wallet(self)
@@ -146,6 +147,22 @@ class _Checkout(_Resource):
     def get_session(self, order_id):
         """Reads a session and its payments by your order_id. `paid` is True once a payment succeeded."""
         return self._c.request("GET", "/payment/checkout/get_session", query={"order_id": order_id})
+
+    def cancel_subscription(self, order_id, at_period_end=True):
+        """Cancels the subscription of an order (live only). By default it runs until the end of the paid period; pass False to stop now (no refund)."""
+        return self._c.request("POST", "/payment/checkout/cancel_subscription", body={"order_id": order_id, "at_period_end": at_period_end})
+
+
+class _CardPayments(_Resource):
+    """Visa and Mastercard payments from your customers (not the cards you issue). Live needs the Card payments service."""
+
+    def create(self, **params):
+        """Card payment: send your customer to the returned payment_url (card page only). Amount in USD, your own unique reference_id. Add interval "month" or "year" (with email, live only) for a subscription."""
+        return self._c.request("POST", "/payment/card/create_payment", body=params)
+
+    def get(self, reference_id):
+        """Reads a card payment by your reference_id: payment_status is pending, success or failed; paid is true once it succeeded."""
+        return self._c.request("GET", "/payment/card/get_payment", query={"reference_id": reference_id})
 
 
 class _Esim(_Resource):

@@ -10,4 +10,4 @@ Parameter names are the API's own (snake_case), so the API documentation applies
 from .client import (AuthenticationError, CoopFinNetwork, CoopFinNetworkError, DEFAULT_BASE_URL)
 
 __all__ = ["CoopFinNetwork", "CoopFinNetworkError", "AuthenticationError", "DEFAULT_BASE_URL"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "coopfinnetwork"
-version = "0.1.0"
+version = "0.2.0"
 description = "Official Python SDK for the CoopFinNetwork API: checkout payments (MonCash, USDT, USDC), eSIM, airtime and wallet, with a sandbox for testing."
 readme = "README.md"
 requires-python = ">=3.8"
